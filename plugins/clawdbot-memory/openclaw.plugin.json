@@ -1,0 +1,65 @@
+{
+  "name": "clawdbot-memory",
+  "version": "1.0.0",
+  "description": "Enhanced memory management with auto-capture, smart search, and relationship linking",
+  "author": "Clawdbot",
+  "main": "index.ts",
+  "tags": ["memory", "context", "ai-enhancement"],
+  "requires": {
+    "openclaw": ">=1.0.0"
+  },
+  "config": {
+    "memoryPath": {
+      "type": "string",
+      "default": "memory/",
+      "description": "Path to memory files relative to workspace root"
+    },
+    "autoCapture": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable automatic capture of important decisions and context"
+    },
+    "projectTags": {
+      "type": "boolean",
+      "default": true,
+      "description": "Automatically tag memories by detected project (Merchant OS, Scrooge Books, Clawdbot)"
+    },
+    "maxMemories": {
+      "type": "number",
+      "default": 5,
+      "description": "Maximum number of memories to return in search results"
+    },
+    "smartRanking": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use enhanced ranking combining recency and relevance"
+    },
+    "decisionKeywords": {
+      "type": "array",
+      "default": [
+        "decided",
+        "decision",
+        "will use",
+        "switching to",
+        "chosen",
+        "agreed",
+        "key takeaway",
+        "lesson learned",
+        "important"
+      ],
+      "description": "Keywords that trigger decision auto-capture"
+    }
+  },
+  "tools": [
+    "smart_recall",
+    "create_memory",
+    "link_memories",
+    "auto_summarize",
+    "get_related",
+    "tag_memory"
+  ],
+  "hooks": [
+    "message.pre",
+    "message.post"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "clawdbot-heartbeat",
+  "version": "1.0.0",
+  "description": "Proactive status monitoring and alerting for Clawdbot",
+  "main": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "jest"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "monitoring",
+    "heartbeat",
+    "calendar",
+    "budget"
+  ],
+  "author": "John",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

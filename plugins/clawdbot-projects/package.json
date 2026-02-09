@@ -1,0 +1,26 @@
+{
+  "name": "clawdbot-projects",
+  "version": "1.0.0",
+  "description": "OpenClaw plugin for PROJECT.md file management and project tracking",
+  "main": "index.ts",
+  "author": "John",
+  "license": "MIT",
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "project-management",
+    "task-tracking",
+    "clawdbot"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

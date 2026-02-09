@@ -1,0 +1,23 @@
+{
+  "name": "clawdbot-calendar",
+  "version": "1.0.0",
+  "description": "Hybrid Google Calendar + markdown calendar management plugin for OpenClaw",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "calendar",
+    "productivity",
+    "time-tracking"
+  ],
+  "author": "Clawdbot Project",
+  "license": "MIT",
+  "dependencies": {},
+  "peerDependencies": {
+    "@openclaw/types": "*"
+  }
+}

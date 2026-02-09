@@ -1,0 +1,25 @@
+{
+  "name": "clawdbot-budget",
+  "version": "1.0.0",
+  "description": "Token usage tracking and budget management for OpenClaw",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "budget",
+    "tokens",
+    "tracking",
+    "cost-optimization"
+  ],
+  "author": "John",
+  "license": "MIT",
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}

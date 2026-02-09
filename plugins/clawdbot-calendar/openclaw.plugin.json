@@ -1,0 +1,33 @@
+{
+  "id": "clawdbot-calendar",
+  "name": "Clawdbot Calendar Integration",
+  "version": "1.0.0",
+  "description": "Hybrid Google Calendar + markdown calendar management for task tracking and time blocking",
+  "author": "Clawdbot Project",
+  "main": "./index.ts",
+  "skills": [],
+  "config": {
+    "type": "object",
+    "properties": {
+      "googleEmail": {
+        "type": "string",
+        "description": "Gmail account for Google Calendar access",
+        "default": "cuhnowts@gmail.com"
+      },
+      "markdownPath": {
+        "type": "string",
+        "description": "Path to markdown calendar files (relative to workspace or absolute)",
+        "default": "projects/clawdbot/calendar"
+      },
+      "colorScheme": {
+        "type": "object",
+        "description": "Project name to Google Calendar color ID mappings",
+        "default": {
+          "merchant-os": 9,
+          "scrooge-books": 10,
+          "clawdbot": 5
+        }
+      }
+    }
+  }
+}
