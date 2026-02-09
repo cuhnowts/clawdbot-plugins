@@ -1,0 +1,131 @@
+{
+  "name": "clawdbot-projects",
+  "version": "1.0.0",
+  "description": "PROJECT.md file management and project tracking system",
+  "author": "John",
+  "main": "index.ts",
+  "enabled": true,
+  "configuration": {
+    "projectsPath": {
+      "type": "string",
+      "default": "projects/",
+      "description": "Path to projects folder relative to workspace root"
+    },
+    "masterProjectFile": {
+      "type": "string",
+      "default": "MASTER_PROJECTS.md",
+      "description": "Master plan file name"
+    },
+    "workspaceRoot": {
+      "type": "string",
+      "default": "~/clawd",
+      "description": "Workspace root directory"
+    }
+  },
+  "tools": [
+    {
+      "name": "get_project_status",
+      "description": "Read and parse a PROJECT.md file for a specific project",
+      "parameters": {
+        "projectName": {
+          "type": "string",
+          "required": true,
+          "description": "Project name (folder name)"
+        }
+      }
+    },
+    {
+      "name": "list_projects",
+      "description": "Get all active projects from MASTER_PROJECTS.md",
+      "parameters": {}
+    },
+    {
+      "name": "update_task",
+      "description": "Mark a task as complete, in-progress, or blocked",
+      "parameters": {
+        "projectName": {
+          "type": "string",
+          "required": true,
+          "description": "Project name"
+        },
+        "taskDescription": {
+          "type": "string",
+          "required": true,
+          "description": "Task description to match"
+        },
+        "status": {
+          "type": "string",
+          "required": true,
+          "enum": ["complete", "in-progress", "blocked"],
+          "description": "New task status"
+        },
+        "blockReason": {
+          "type": "string",
+          "required": false,
+          "description": "Reason for blocked status (required if status is 'blocked')"
+        }
+      }
+    },
+    {
+      "name": "create_deliverable",
+      "description": "Add a file to the project deliverables folder",
+      "parameters": {
+        "projectName": {
+          "type": "string",
+          "required": true,
+          "description": "Project name"
+        },
+        "fileName": {
+          "type": "string",
+          "required": true,
+          "description": "File name to create"
+        },
+        "content": {
+          "type": "string",
+          "required": true,
+          "description": "File content"
+        },
+        "subfolder": {
+          "type": "string",
+          "required": false,
+          "description": "Optional subfolder within deliverables/"
+        }
+      }
+    },
+    {
+      "name": "check_blockers",
+      "description": "Find all blocked tasks across all projects",
+      "parameters": {}
+    },
+    {
+      "name": "get_weekly_tasks",
+      "description": "Get tasks for the current week across all projects",
+      "parameters": {
+        "weekOffset": {
+          "type": "number",
+          "required": false,
+          "default": 0,
+          "description": "Week offset (0 = current week, 1 = next week, -1 = last week)"
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "project",
+      "description": "Show project status",
+      "usage": "/project <name>",
+      "parameters": ["projectName"]
+    },
+    {
+      "name": "projects",
+      "description": "List all projects",
+      "usage": "/projects"
+    },
+    {
+      "name": "tasks",
+      "description": "Show all tasks across projects",
+      "usage": "/tasks"
+    }
+  ]
+}

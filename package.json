@@ -1,0 +1,23 @@
+{
+  "name": "clawdbot-plugins",
+  "version": "1.0.0",
+  "description": "OpenClaw plugins for Clawdbot optimization system",
+  "author": "John",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/clawdbot-plugins.git"
+  },
+  "scripts": {
+    "install-all": "for dir in plugins/*/; do (cd $dir && [ -f package.json ] && npm install); done",
+    "link-all": "for dir in plugins/*/; do ln -sf $(pwd)/$dir ~/.openclaw/extensions/$(basename $dir); done",
+    "unlink-all": "for dir in plugins/*/; do rm -f ~/.openclaw/extensions/$(basename $dir); done"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "clawdbot",
+    "ai",
+    "assistant"
+  ]
+}

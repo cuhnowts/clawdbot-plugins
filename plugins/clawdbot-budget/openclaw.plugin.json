@@ -1,0 +1,56 @@
+{
+  "id": "clawdbot-budget",
+  "name": "Clawdbot Budget",
+  "version": "1.0.0",
+  "description": "Token usage tracking and budget management for Clawdbot",
+  "author": "John",
+  "main": "index.ts",
+  "capabilities": {
+    "tools": true,
+    "commands": true,
+    "hooks": true,
+    "background": true
+  },
+  "config": {
+    "dailyBudget": {
+      "type": "number",
+      "default": 100000,
+      "description": "Daily token limit"
+    },
+    "weeklyBudget": {
+      "type": "number",
+      "default": 700000,
+      "description": "Weekly token limit"
+    },
+    "monthlyBudget": {
+      "type": "number",
+      "default": 3000000,
+      "description": "Monthly token limit"
+    },
+    "alertThreshold": {
+      "type": "number",
+      "default": 80,
+      "description": "Alert when usage exceeds this percentage (0-100)"
+    },
+    "trackingPath": {
+      "type": "string",
+      "default": "projects/clawdbot/metrics",
+      "description": "Path to usage logs (relative to workspace)"
+    },
+    "telegramAlerts": {
+      "type": "boolean",
+      "default": true,
+      "description": "Send Telegram alerts when over threshold"
+    },
+    "checkIntervalMinutes": {
+      "type": "number",
+      "default": 60,
+      "description": "How often to check usage in background (minutes)"
+    }
+  },
+  "permissions": {
+    "filesystem": ["read", "write"],
+    "messaging": ["send"],
+    "scheduling": ["background"]
+  }
+}

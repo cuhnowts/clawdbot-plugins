@@ -1,0 +1,63 @@
+{
+  "id": "clawdbot-heartbeat",
+  "name": "Clawdbot Heartbeat",
+  "version": "1.0.0",
+  "description": "Proactive status monitoring and alerting for calendar adherence, task progress, and token budgets",
+  "author": "John",
+  "main": "index.ts",
+  "capabilities": {
+    "tools": true,
+    "commands": false,
+    "hooks": true,
+    "background": true
+  },
+  "config": {
+    "checkInterval": {
+      "type": "number",
+      "default": 30,
+      "description": "Minutes between background checks"
+    },
+    "calendarEmail": {
+      "type": "string",
+      "default": "cuhnowts@gmail.com",
+      "description": "Google Calendar account to check"
+    },
+    "markdownPath": {
+      "type": "string",
+      "default": "projects/clawdbot/calendar",
+      "description": "Path to markdown calendar files (relative to workspace)"
+    },
+    "alertChannel": {
+      "type": "string",
+      "default": "telegram",
+      "description": "Where to send alerts (telegram, discord, etc.)"
+    },
+    "quietHoursStart": {
+      "type": "string",
+      "default": "21:00",
+      "description": "Don't send alerts after this time (24h format)"
+    },
+    "quietHoursEnd": {
+      "type": "string",
+      "default": "07:30",
+      "description": "Don't send alerts before this time (24h format)"
+    },
+    "tokenBudgetDaily": {
+      "type": "number",
+      "default": 100000,
+      "description": "Daily token budget limit"
+    },
+    "alertThreshold": {
+      "type": "number",
+      "default": 80,
+      "description": "Alert when threshold percentage is exceeded"
+    }
+  },
+  "permissions": {
+    "filesystem": ["read", "write"],
+    "messaging": ["send"],
+    "scheduling": ["background"],
+    "calendar": ["read"],
+    "session": ["read"]
+  }
+}
